@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nxdomain-check"
+version = "0.1.0"
+description = "Find out why a domain gives DNS_PROBE_FINISHED_NXDOMAIN: asks several public resolvers directly, compares them with your system resolver and tells NXDOMAIN, NODATA, SERVFAIL, timeouts and missing delegation apart."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Saizul Amin" }]
+keywords = ["dns", "nxdomain", "dns-probe-finished-nxdomain", "servfail", "nodata", "resolver", "delegation", "dnssec", "troubleshooting", "devops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Environment :: Console",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/saizul/nxdomain-check"
+Issues = "https://github.com/saizul/nxdomain-check/issues"
+Changelog = "https://github.com/saizul/nxdomain-check/blob/main/CHANGELOG.md"
+Author = "https://saizul.com/"
+
+[project.scripts]
+nxdomain-check = "nxdomain_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nxdomain_check = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["S101", "S603", "S607", "S310", "RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S103", "S104", "S105", "S106", "S108", "B023", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nxdomain_check", "conftest"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/nxdomain_check"]
